@@ -5,6 +5,25 @@
 This is a GitHub Action that searches for pull requests/issues/discussions in a repository and measures and reports on
 several metrics. The issues/pull requests/discussions to search for can be filtered by using a search query.
 
+## Table of Contents
+
+- [Metrics](#metrics)
+- [Example Use Cases](#example-use-cases)
+- [Support](#support)
+- [Use as a GitHub Action](#use-as-a-github-action)
+  - [Configuration](#configuration)
+  - [Example Workflows](#example-workflows)
+- [SEARCH_QUERY](#search_query)
+- [Measuring Time Spent in Labels](#measuring-time-spent-in-labels)
+- [Example Output](#example-output)
+- [JSON Output](#example-using-the-json-output-instead-of-the-markdown-output)
+- [Assigning Teams](#assigning-teams-instead-of-individuals)
+- [Local Usage](#local-usage-without-docker)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Metrics
+
 The metrics that are measured are:
 | Metric | Description |
 |--------|-------------|
@@ -47,6 +66,7 @@ Below are the allowed configuration options:
 |-----------------------|----------|---------|-------------|
 | `GH_TOKEN`            | True     |         | The GitHub Token used to scan the repository. Must have read access to all repository you are interested in scanning. |
 | `SEARCH_QUERY`        | True     |         | The query by which you can filter issues/prs which must contain a `repo:`, `org:`, `owner:`, or a `user:` entry. For discussions, include `type:discussions` in the query. |
+| `GITHUB_SERVER_URL`   | False    | `https://github.com` | The URL of the GitHub server. Set this to your GitHub Enterprise Server URL if you are using GitHub Enterprise Server (e.g., `https://github.example.com`). |
 | `LABELS_TO_MEASURE`   | False    |         | A comma separated list of labels to measure how much time the label is applied. If not provided, no labels durations will be measured. Not compatible with discussions at this time. |
 | `HIDE_TIME_TO_FIRST_RESPONSE` | False |         | If set to any value, the time to first response will not be displayed in the generated markdown file. |
 | `HIDE_TIME_TO_CLOSE` | False |         | If set to any value, the time to close will not be displayed in the generated markdown file. |
@@ -499,6 +519,10 @@ jobs:
 1. Fill out the `.env` file with the _search_query_ to filter issues by
 1. `pip install -r requirements.txt`
 1. Run `python3 ./issue_metrics.py`, which will output issue metrics data
+
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute to this project.
 
 ## License
 
